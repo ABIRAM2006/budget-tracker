@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Session Tracking Without JSP</title>
+    <script>
+        function login() {
+            var username = document.getElementById("uname").value;
+            sessionStorage.setItem("user", username);
+            showHome();
+        }
+
+        function logout() {
+            sessionStorage.clear();
+            showLogin();
+        }
+
+        function showHome() {
+            var user = sessionStorage.getItem("user");
+            if (user) {
+                document.getElementById("content").innerHTML =
+                    "<h2>Welcome, " + user + "!</h2>" +
+                    "<p>This is the Home Page.</p>" +
+                    "<button onclick='logout()'>Logout</button>";
+            } else {
+                showLogin();
+            }
+        }
+
+        function showLogin() {
+            document.getElementById("content").innerHTML =
+                "<h2>Login Page</h2>" +
+                "Enter Username: <input type='text' id='uname' required> " +
+                "<button onclick='login()'>Login</button>";
+        }
+
+        window.onload = showHome;
+    </script>
+</head>
+<body>
+    <div id="content"></div>
+</body>
+</html>
